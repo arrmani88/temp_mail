@@ -3,9 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:mail/constants/constants.dart';
 import 'package:mail/widgets/common_widgets.dart';
 
-const Color kTextGrey = Color(0xff585D6A);
-const TextStyle kInfoHeading = TextStyle(fontSize: 16.0, fontWeight: FontWeight.w600, color: Colors.black87);
-const TextStyle kInfoBody = TextStyle(fontSize: 14.0, height: 1.5, color: kTextGrey);
+import 'package:mail/theme/app_theme.dart';
+
+/// Section heading inside the menu screens' cards.
+TextStyle infoHeading(BuildContext context) =>
+    TextStyle(fontSize: 16.0, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface);
+
+/// Paragraph text inside the menu screens' cards.
+TextStyle infoBody(BuildContext context) =>
+    TextStyle(fontSize: 14.0, height: 1.5, color: Theme.of(context).colorScheme.onSurfaceVariant);
 
 /// Layout shared by the screens opened from the menu: the corner circles, a
 /// Back button that stays put, and a title with scrolling content below it.
@@ -39,7 +45,7 @@ class InfoPage extends StatelessWidget {
                       child: ListView(
                         padding: const EdgeInsets.fromLTRB(15.0, 5.0, 15.0, 15.0),
                         children: [
-                          Text(title, style: const TextStyle(fontSize: 26.0, fontWeight: FontWeight.w600, color: Colors.black87)),
+                          Text(title, style: TextStyle(fontSize: 26.0, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface)),
                           const SizedBox(height: 15.0),
                           ...children,
                         ],
@@ -56,7 +62,7 @@ class InfoPage extends StatelessWidget {
   }
 }
 
-/// White rounded card, styled like the message card on the read screen.
+/// Rounded card, styled like the message card on the read screen.
 class InfoCard extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -69,11 +75,11 @@ class InfoCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 15.0),
       decoration: BoxDecoration(
         borderRadius: radius,
-        boxShadow: [BoxShadow(color: Colors.grey.withValues(alpha: 0.2), spreadRadius: 0.8, blurRadius: 5, offset: const Offset(8, 8))],
+        boxShadow: cardShadow(context),
       ),
       // A Material, so taps inside the card show their ripple.
       child: Material(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: radius,
         clipBehavior: Clip.antiAlias,
         child: Padding(padding: padding, child: child),

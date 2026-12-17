@@ -1,35 +1,6 @@
 // Sample content shown until the app is connected to a real mail service.
 // All senders are fictional and use the reserved `.example` domain.
 
-import 'dart:math';
-import 'package:flutter/foundation.dart';
-
-const String kSampleAddress = 'otter42@tempinbox.example';
-const String kAddressDomain = 'tempinbox.example';
-
-/// The address currently shown in the app. "Change" replaces it.
-final ValueNotifier<String> currentAddress = ValueNotifier<String>(kSampleAddress);
-
-const List<String> _words = [
-  'badger', 'beaver', 'breeze', 'cedar', 'cloud', 'comet', 'coral', 'echo',
-  'ember', 'falcon', 'fox', 'frost', 'heron', 'koala', 'lynx', 'maple',
-  'meadow', 'nova', 'orbit', 'otter', 'owl', 'panda', 'pebble', 'pixel',
-  'puffin', 'quokka', 'raven', 'river', 'seal', 'storm', 'tiger', 'wombat',
-];
-final Random _random = Random();
-
-/// A new random address: one word and a two-digit number, such as
-/// "koala57@tempinbox.example", always different from the current one.
-String generateAddress() {
-  String address;
-  do {
-    final word = _words[_random.nextInt(_words.length)];
-    final number = 10 + _random.nextInt(90);
-    address = '$word$number@$kAddressDomain';
-  } while (address == currentAddress.value);
-  return address;
-}
-
 class Mail {
   final String senderName;
   final String senderAddress;
@@ -38,7 +9,7 @@ class Mail {
   final int minutesAgo;
   final bool isUnread;
 
-  /// Set for messages that arrive while the app is open (see [checkForNewMail]).
+  /// When the message arrived. Set by mailbox.dart; [minutesAgo] is used until then.
   final DateTime? arrivedAt;
 
   const Mail({
@@ -51,25 +22,24 @@ class Mail {
     this.arrivedAt,
   });
 
-  DateTime get receivedAt => arrivedAt ?? _loadedAt.subtract(Duration(minutes: minutesAgo));
+  DateTime get receivedAt => arrivedAt ?? DateTime.now().subtract(Duration(minutes: minutesAgo));
 
-  /// A copy of this message, delivered right now and unread.
-  Mail arrivedNow() => Mail(
+  /// Identifies the message when saving which ones were read or delivered.
+  String get id => '$senderAddress $subject';
+
+  Mail copyWith({bool? isUnread, DateTime? arrivedAt}) => Mail(
         senderName: senderName,
         senderAddress: senderAddress,
         subject: subject,
         body: body,
-        minutesAgo: 0,
-        isUnread: true,
-        arrivedAt: DateTime.now(),
+        minutesAgo: minutesAgo,
+        isUnread: isUnread ?? this.isUnread,
+        arrivedAt: arrivedAt ?? this.arrivedAt,
       );
 
   /// Body text on a single line, for the inbox preview.
   String get preview => body.replaceAll(RegExp(r'\s+'), ' ').trim();
 }
-
-/// When the app was opened; sample message times are counted back from it.
-final DateTime _loadedAt = DateTime.now();
 
 String _twoDigits(int n) => n.toString().padLeft(2, '0');
 
@@ -297,23 +267,8 @@ const List<Mail> kSampleMails = [
   ),
 ];
 
-/// The inbox as currently shown. Refresh adds new messages at the top.
-final ValueNotifier<List<Mail>> inboxMails = ValueNotifier<List<Mail>>(List<Mail>.of(kSampleMails));
-
-int _nextIncoming = 0;
-
-/// Simulates checking the server: after a short delay, delivers the next
-/// pending sample message (or returns null when there is nothing new).
-Future<Mail?> checkForNewMail() async {
-  await Future<void>.delayed(const Duration(milliseconds: 900));
-  if (_nextIncoming >= _incomingMails.length) return null;
-  final Mail mail = _incomingMails[_nextIncoming++].arrivedNow();
-  inboxMails.value = [mail, ...inboxMails.value];
-  return mail;
-}
-
-/// Messages delivered one by one when the user taps Refresh.
-const List<Mail> _incomingMails = [
+/// Messages that Refresh delivers one by one (see checkForNewMail in mailbox.dart).
+const List<Mail> kIncomingMails = [
   Mail(
     senderName: 'Snapfolio',
     senderAddress: 'no-reply@snapfolio.example',

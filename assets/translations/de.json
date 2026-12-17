@@ -27,13 +27,13 @@
   "faq_q1": "Was ist TempEmail?",
   "faq_a1": "TempEmail gibt Ihnen eine kostenlose Wegwerf-E-Mail-Adresse. Nutzen Sie sie, wenn eine Website nach einer Adresse fragt, die Sie lieber nicht weitergeben, etwa bei Anmeldungen, Downloads oder Einmalcodes.",
   "faq_q2": "Wie lange gilt meine Adresse?",
-  "faq_a2": "Ihre Adresse funktioniert, bis Sie auf Ändern tippen. Nachrichten werden 24 Stunden nach ihrem Eingang automatisch gelöscht.",
+  "faq_a2": "Jede Adresse gilt 24 Stunden. Der Timer darunter auf der Startseite zeigt die verbleibende Zeit, und danach erhalten Sie automatisch eine neue Adresse. Sie können auch jederzeit auf Ändern tippen.",
   "faq_q3": "Kann ich damit E-Mails senden?",
   "faq_a3": "Nein. TempEmail kann nur Nachrichten empfangen. Das hält es einfach und verhindert, dass es zum Versenden von Spam genutzt wird.",
   "faq_q4": "Warum ist meine E-Mail nicht angekommen?",
   "faq_a4": "E-Mails können eine Minute brauchen. Öffnen Sie den Posteingang und tippen Sie auf Aktualisieren. Manche Websites lehnen temporäre Adressen ab; wenn eine Nachricht nie ankommt, gehört die Website vielleicht dazu.",
   "faq_q5": "Kann ich eine alte Adresse zurückbekommen?",
-  "faq_a5": "Nein. Wenn Sie auf Ändern tippen, sind die alte Adresse und ihre Nachrichten endgültig weg. Kopieren Sie also vorher, was Sie brauchen.",
+  "faq_a5": "Nein. Wenn Sie auf Ändern tippen oder die Adresse abläuft, sind die alte Adresse und ihre Nachrichten endgültig weg. Kopieren Sie also vorher, was Sie brauchen.",
   "faq_q6": "Sollte ich sie für wichtige Konten nutzen?",
   "faq_a6": "Nein. Nutzen Sie TempEmail für Dinge, die Sie nur einmal brauchen. Für Ihre Bank, Ihre Arbeit oder Konten, bei denen Sie sich später wieder anmelden müssen, verwenden Sie Ihre echte Adresse, denn den Zugang zur temporären verlieren Sie.",
   "privacy_updated": "Zuletzt aktualisiert: 17. Dezember 2026",
@@ -41,7 +41,7 @@
   "privacy_received_title": "Nachrichten, die Sie empfangen",
   "privacy_received_text": "Wir speichern die E-Mails an Ihre temporäre Adresse, um sie Ihnen anzuzeigen. Sie werden 24 Stunden nach ihrem Eingang automatisch gelöscht, ebenso wenn Sie Ihre Adresse ändern.",
   "privacy_device_title": "Auf Ihrem Gerät",
-  "privacy_device_text": "Ihre Sprachwahl wird auf Ihrem Gerät gespeichert, damit die App sie beim nächsten Mal kennt.",
+  "privacy_device_text": "Ihre Sprache, Ihr Design, Ihre aktuelle Adresse und welche Nachrichten Sie gelesen haben, werden auf Ihrem Gerät gespeichert, damit die App dort weitermacht, wo Sie aufgehört haben.",
   "privacy_not_title": "Was wir nicht tun",
   "privacy_not_text": "Keine Tracking-Cookies, keine Werbung, und wir verkaufen oder teilen Ihre Daten nie.",
   "privacy_sensitive_title": "Nur für Unwichtiges",
@@ -83,5 +83,13 @@
   "contact_intro": "Ich habe TempEmail entworfen und entwickelt. Fragen, Ideen oder Angebote? Melden Sie sich gern bei mir.",
   "contact_email": "E-Mail",
   "contact_phone": "Telefon",
-  "contact_open_failed": "Link konnte nicht geöffnet werden"
+  "contact_open_failed": "Link konnte nicht geöffnet werden",
+  "expires_in": "Läuft ab in {time}",
+  "address_expired": "Ihre Adresse ist abgelaufen. Hier ist eine neue.",
+  "unread_count": {
+    "one": "1 ungelesen",
+    "other": "{} ungelesen"
+  },
+  "all_read": "Alles gelesen",
+  "dark_mode": "Dunkelmodus"
 }

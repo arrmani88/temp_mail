@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:mail/constants/constants.dart';
+import 'package:mail/data/mailbox.dart';
 import 'package:mail/data/sample_mails.dart';
+import 'package:mail/theme/app_theme.dart';
 import 'package:mail/widgets/common_widgets.dart';
 import 'package:mail/widgets/languages_widget.dart';
 import 'package:mail/globals/globals.dart';
@@ -67,8 +69,19 @@ class _InboxRouteState extends State<InboxRoute> {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 15.0),
                         child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
                           children: [
+                            Expanded(
+                              child: ValueListenableBuilder<List<Mail>>(
+                                valueListenable: inboxMails,
+                                builder: (context, mails, _) {
+                                  final int unread = unreadCount(mails);
+                                  return Text(
+                                    unread == 0 ? 'all_read'.tr() : 'unread_count'.plural(unread),
+                                    style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                                  );
+                                },
+                              ),
+                            ),
                             if (_refreshing)
                               Padding(
                                 padding: const EdgeInsets.only(right: 12.0),
@@ -108,6 +121,7 @@ class MailWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 15),
       child: InkWell(
         onTap: () {
+          markAsRead(mail);
           Navigator.pushNamed(context, '/read_message_route', arguments: mail);
         },
         child: Container(
@@ -115,9 +129,9 @@ class MailWidget extends StatelessWidget {
           // height: 200.0,
           width: 500.0,
           decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.surfaceContainerLowest,
               borderRadius: BorderRadius.circular(20.0),
-              boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.2), spreadRadius: 0.8, blurRadius: 5, offset: const Offset(8, 8),)]
+              boxShadow: cardShadow(context),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,

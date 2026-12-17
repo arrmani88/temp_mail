@@ -12,7 +12,7 @@ void showShareSheet(BuildContext context) {
   final String link = appLink();
   showModalBottomSheet<void>(
     context: context,
-    backgroundColor: Colors.white,
+    backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
     showDragHandle: true,
     constraints: const BoxConstraints(maxWidth: 500.0),
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20.0))),
@@ -23,14 +23,14 @@ void showShareSheet(BuildContext context) {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('share_title'.tr(), style: kInfoHeading.copyWith(fontSize: 20.0)),
+            Text('share_title'.tr(), style: infoHeading(sheetContext).copyWith(fontSize: 20.0)),
             const SizedBox(height: 6.0),
-            Text('share_text'.tr(), style: kInfoBody),
+            Text('share_text'.tr(), style: infoBody(sheetContext)),
             const SizedBox(height: 15.0),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 12.0),
-              decoration: BoxDecoration(color: const Color(0xffF4F5F7), borderRadius: BorderRadius.circular(13.0)),
-              child: SelectableText(link, style: const TextStyle(fontSize: 14.0, color: Colors.black87)),
+              decoration: BoxDecoration(color: Theme.of(sheetContext).colorScheme.surfaceContainerHigh, borderRadius: BorderRadius.circular(13.0)),
+              child: SelectableText(link, style: TextStyle(fontSize: 14.0, color: Theme.of(sheetContext).colorScheme.onSurface)),
             ),
             const SizedBox(height: 15.0),
             RoundedButton(onPressed: () => _copyLink(sheetContext, link), title: 'share_copy'.tr(), icon: Icons.link),

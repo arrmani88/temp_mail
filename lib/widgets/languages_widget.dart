@@ -47,7 +47,7 @@ class _LanguagesWidgetState extends State<LanguagesWidget> with SingleTickerProv
                       width: 500.0,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(10.0),
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.surfaceContainerLowest,
                       ),
                       child: SizeTransition(
                         sizeFactor: animation,

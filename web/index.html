@@ -58,6 +58,21 @@
         return framed.matches ? [59, 34] : [0, 0];
       };
     })();
+
+    // Dark mode. Until the app starts, use the visitor's choice from the
+    // menu's Dark mode switch (saved by the app in localStorage), or else the
+    // device setting. Once running, the app calls setPageDarkMode itself.
+    (function () {
+      window.setPageDarkMode = function (dark) {
+        document.documentElement.classList.toggle('dark', !!dark);
+      };
+      var saved = null;
+      try {
+        saved = JSON.parse(localStorage.getItem('flutter.theme_mode'));
+      } catch (e) {}
+      window.setPageDarkMode(saved === 'dark' ||
+          (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches));
+    })();
   </script>
 
   <style>
@@ -170,6 +185,18 @@
       border-radius: 3px;
       background: #000;
     }
+
+    /* Dark mode (see setPageDarkMode above). */
+    html.dark body,
+    html.dark #screen,
+    html.dark #loading {
+      background: #121417;
+    }
+    html.dark.framed body {
+      background: radial-gradient(ellipse at 50% 0%, #1E2A2C 0%, #0D1012 70%);
+    }
+    html.dark #status-bar { color: #fff; }
+    html.dark #home-indicator { background: #fff; }
 
     /* Loading screen, shown until Flutter draws its first frame. */
     #loading {

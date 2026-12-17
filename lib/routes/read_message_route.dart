@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:mail/constants/constants.dart';
+import 'package:mail/data/mailbox.dart';
 import 'package:mail/data/sample_mails.dart';
+import 'package:mail/theme/app_theme.dart';
 import 'package:mail/widgets/common_widgets.dart';
 import 'package:easy_localization/easy_localization.dart';
 
@@ -32,9 +34,9 @@ class ReadMessageRoute extends StatelessWidget {
                       height: 500.0,
                       width: 500.0,
                       decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: Theme.of(context).colorScheme.surfaceContainerLowest,
                           borderRadius: BorderRadius.circular(20.0),
-                          boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.2), spreadRadius: 0.8, blurRadius: 5, offset: const Offset(8, 8),)]
+                          boxShadow: cardShadow(context),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -66,7 +68,7 @@ class ReadMessageRoute extends StatelessWidget {
                             child: SingleChildScrollView(
                               child: SizedBox(
                                 width: double.infinity,
-                                child: SelectableText(mail.body, style: const TextStyle(color: Color(0xff585D6A))),
+                                child: SelectableText(mail.body, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
                               ),
                             ),
                           ),

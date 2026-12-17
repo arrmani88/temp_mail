@@ -14,3 +14,9 @@ EdgeInsets deviceFrameInsets() {
   if (values.length < 2) return EdgeInsets.zero;
   return EdgeInsets.only(top: values[0].toDartDouble, bottom: values[1].toDartDouble);
 }
+
+/// Tells web/index.html whether the app is dark, so the page around it matches.
+void setPageDarkMode(bool dark) {
+  if (!globalContext.has('setPageDarkMode')) return;
+  globalContext.callMethod<JSAny?>('setPageDarkMode'.toJS, dark.toJS);
+}

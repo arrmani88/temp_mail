@@ -1,9 +1,11 @@
 import 'dart:math' as math;
 
-import 'package:cuberto_bottom_bar/cuberto_bottom_bar.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mail/constants/constants.dart';
+import 'package:mail/data/mailbox.dart';
+import 'package:mail/data/sample_mails.dart';
+import 'package:mail/widgets/app_bottom_bar.dart';
 import 'package:mail/widgets/drawer.dart';
 import 'home_route.dart';
 import 'inbox_route.dart';
@@ -62,8 +64,8 @@ class _RoutesHolderState extends State<RoutesHolder> with SingleTickerProviderSt
       ),
 ),
       endDrawer: MyDrawer(),
-      // The bottom safe area is replaced by barGap: removing it here also stops
-      // CubertoBottomBar's own SafeArea from adding it back inside the bar.
+      // The bottom safe area is replaced by barGap: removing it here stops the
+      // SafeArea below from adding it back.
       bottomNavigationBar: MediaQuery.removePadding(
         context: context,
         removeBottom: true,
@@ -72,27 +74,26 @@ class _RoutesHolderState extends State<RoutesHolder> with SingleTickerProviderSt
             padding: EdgeInsets.symmetric(horizontal: bottomBarPadding),
             child: Padding(
               padding: EdgeInsets.fromLTRB(24.0, 5.0, 24.0, barGap),
-              child: CubertoBottomBar(
-                drawer: const CubertoDrawer(style: CubertoDrawerStyle.endDrawer),
-                barBorderRadius: BorderRadius.circular(15.0),
-                key: const Key("BottomBar"),
-                inactiveIconColor: Colors.black,
-                tabStyle: CubertoTabStyle.styleFadedBackground,
-                selectedTab: currentPage,
-                tabs: tabs.map((value) => TabData(
-                  key: Key(value.titleKey),
-                  iconData: value.icon,
-                  title: value.titleKey.tr(),
-                  tabColor: const Color(0xff6AE0D9),
-                  tabGradient: getGradient())
-                ).toList(),
-                onTabChangedListener: (position, title, color) {
-                  setState(() {
-                    isLanguagesTabOpened = false;
-                    currentPage = position;
-                    tabBarController.jumpToPage(position);
-                  });
-                },
+              child: ValueListenableBuilder<List<Mail>>(
+                valueListenable: inboxMails,
+                builder: (context, mails, _) => AppBottomBar(
+                  selectedIndex: currentPage,
+                  tabs: [
+                    for (final Tabs tab in tabs)
+                      AppTab(
+                        icon: tab.icon,
+                        title: tab.titleKey.tr(),
+                        badgeCount: tab.titleKey == 'inbox' ? unreadCount(mails) : 0,
+                      ),
+                  ],
+                  onTabSelected: (position) {
+                    setState(() {
+                      isLanguagesTabOpened = false;
+                      currentPage = position;
+                      tabBarController.jumpToPage(position);
+                    });
+                  },
+                ),
               ),
             ),
           ),
@@ -114,11 +115,3 @@ class Tabs {
   final String titleKey;
   Tabs(this.icon, this.titleKey);
 }
-
-getGradient() {
-  return LinearGradient(
-    colors: [const Color(0xff6AE0D9).withOpacity(0.5), const Color(0xff6AE0D9).withOpacity(0.2)],
-    stops: const [0.0, 0.7]
-  );
-}
-

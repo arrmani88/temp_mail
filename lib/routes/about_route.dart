@@ -24,12 +24,12 @@ class AboutRoute extends StatelessWidget {
             children: [
               Image.asset('assets/images/temp-mail-alpha.png', width: 96.0, height: 96.0),
               const SizedBox(height: 10.0),
-              const Text('TempEmail', style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.w600, color: Colors.black87)),
-              Text('about_version'.tr(namedArgs: {'version': kAppVersion}), style: kInfoBody.copyWith(color: Colors.grey)),
+              Text('TempEmail', style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface)),
+              Text('about_version'.tr(namedArgs: {'version': kAppVersion}), style: infoBody(context).copyWith(color: Theme.of(context).colorScheme.outline)),
               const SizedBox(height: 15.0),
-              Text('get_started_title'.tr(), textAlign: TextAlign.center, style: kInfoHeading),
+              Text('get_started_title'.tr(), textAlign: TextAlign.center, style: infoHeading(context)),
               const SizedBox(height: 8.0),
-              Text('get_started_text'.tr(), textAlign: TextAlign.center, style: kInfoBody),
+              Text('get_started_text'.tr(), textAlign: TextAlign.center, style: infoBody(context)),
             ],
           ),
         ),
@@ -37,7 +37,7 @@ class AboutRoute extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('about_mission'.tr(), style: kInfoBody),
+              Text('about_mission'.tr(), style: infoBody(context)),
               const SizedBox(height: 8.0),
               for (final MapEntry<String, IconData> feature in features.entries)
                 Padding(
@@ -46,7 +46,7 @@ class AboutRoute extends StatelessWidget {
                     children: [
                       Icon(feature.value, color: primary, size: 22.0),
                       const SizedBox(width: 12.0),
-                      Expanded(child: Text(feature.key.tr(), style: kInfoBody.copyWith(color: Colors.black87))),
+                      Expanded(child: Text(feature.key.tr(), style: infoBody(context).copyWith(color: Theme.of(context).colorScheme.onSurface))),
                     ],
                   ),
                 ),
@@ -58,7 +58,7 @@ class AboutRoute extends StatelessWidget {
             children: [
               Icon(Icons.mail_outline, color: primary),
               const SizedBox(width: 12.0),
-              Expanded(child: SelectableText('about_contact'.tr(namedArgs: {'email': kContactEmail}), style: kInfoBody)),
+              Expanded(child: SelectableText('about_contact'.tr(namedArgs: {'email': kContactEmail}), style: infoBody(context))),
             ],
           ),
         ),

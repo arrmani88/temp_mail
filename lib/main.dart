@@ -8,13 +8,20 @@ import 'routes/privacy_policy_route.dart';
 import 'routes/feedback_route.dart';
 import 'routes/about_route.dart';
 import 'routes/contact_route.dart';
+import 'data/mailbox.dart';
+import 'data/storage.dart';
 import 'functions/device_frame.dart';
 import 'functions/functions.dart';
 import 'functions/precache_images.dart';
 import 'globals/globals.dart';
+import 'theme/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await initStorage();
+  loadMailbox();
+  loadThemeMode();
+  final bool firstVisit = !(storage.getBool(kSeenGetStartedKey) ?? false);
   await Future.wait([
     EasyLocalization.ensureInitialized(),
     // Download the first screen's images before the app starts, so the loading
@@ -23,8 +30,8 @@ void main() async {
     // starting language isn't known yet; the language panel shows them too.
     precacheAssetImages([
       'assets/icons/min_corner_circles.png',
-      'assets/icons/email.png',
       for (final language in languages.values) getFlagIconByState(language),
+      if (firstVisit) 'assets/icons/message_sent.png' else 'assets/icons/email.png',
     ]),
   ]);
   runApp(EasyLocalization(
@@ -33,12 +40,15 @@ void main() async {
     // startLocale: const Locale('en'),
     saveLocale: true,
     path: 'assets/translations',
-    child: const MyApp(),
+    child: MyApp(firstVisit: firstVisit),
   ));
 }
 
 class MyApp extends StatefulWidget {
-  const MyApp({Key? key}) : super(key: key);
+  /// First visits start on the Get Started screen.
+  final bool firstVisit;
+
+  const MyApp({Key? key, this.firstVisit = false}) : super(key: key);
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -52,28 +62,29 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      localizationsDelegates: context.localizationDelegates,
-      supportedLocales: context.supportedLocales,
-      locale: context.locale,
-      title: 'TempEmail',
-      builder: applyDeviceFrameInsets,
-      theme: ThemeData(
-        primaryColor: const Color(0xff50C2C9),
-        canvasColor: const Color(0xffE5E5E5),
-        fontFamily: 'poppins',
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: themeMode,
+      builder: (context, mode, _) => MaterialApp(
+        localizationsDelegates: context.localizationDelegates,
+        supportedLocales: context.supportedLocales,
+        locale: context.locale,
+        title: 'TempEmail',
+        builder: deviceFrameBuilder,
+        theme: buildAppTheme(Brightness.light),
+        darkTheme: buildAppTheme(Brightness.dark),
+        themeMode: mode,
+        initialRoute: widget.firstVisit ? '/get_started_route' : '/routes_holder',
+        routes: {
+          '/get_started_route': (context) => const GetStartedRoute(),
+          '/routes_holder': (context) => RoutesHolder(),
+          '/read_message_route': (context) => const ReadMessageRoute(),
+          '/faq_route': (context) => const FaqRoute(),
+          '/privacy_policy_route': (context) => const PrivacyPolicyRoute(),
+          '/feedback_route': (context) => const FeedbackRoute(),
+          '/about_route': (context) => const AboutRoute(),
+          '/contact_route': (context) => const ContactRoute(),
+        },
       ),
-      initialRoute: '/routes_holder',
-      routes: {
-        '/get_started_route': (context) => const GetStartedRoute(),
-        '/routes_holder': (context) => RoutesHolder(),
-        '/read_message_route': (context) => const ReadMessageRoute(),
-        '/faq_route': (context) => const FaqRoute(),
-        '/privacy_policy_route': (context) => const PrivacyPolicyRoute(),
-        '/feedback_route': (context) => const FeedbackRoute(),
-        '/about_route': (context) => const AboutRoute(),
-        '/contact_route': (context) => const ContactRoute(),
-      },
     );
   }
 }

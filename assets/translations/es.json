@@ -27,13 +27,13 @@
   "faq_q1": "¿Qué es TempEmail?",
   "faq_a1": "TempEmail te da una dirección de correo gratuita y desechable. Úsala cuando una web te pida un correo que prefieres no compartir, como registros, descargas o códigos de un solo uso.",
   "faq_q2": "¿Cuánto dura mi dirección?",
-  "faq_a2": "Tu dirección funciona hasta que pulses Cambiar. Los mensajes se eliminan automáticamente 24 horas después de llegar.",
+  "faq_a2": "Cada dirección dura 24 horas. El contador bajo la dirección en Inicio muestra el tiempo que queda y, cuando llega a cero, recibes una nueva automáticamente. También puedes pulsar Cambiar cuando quieras.",
   "faq_q3": "¿Puedo enviar correos desde ella?",
   "faq_a3": "No. TempEmail solo puede recibir mensajes, lo que lo mantiene sencillo y evita que se use para enviar spam.",
   "faq_q4": "¿Por qué no ha llegado mi correo?",
   "faq_a4": "Los correos pueden tardar un minuto. Abre la Bandeja de entrada y pulsa Actualizar. Algunas webs no aceptan direcciones temporales; si un mensaje nunca llega, puede que sea una de ellas.",
   "faq_q5": "¿Puedo recuperar una dirección anterior?",
-  "faq_a5": "No. Al pulsar Cambiar, la dirección anterior y sus mensajes desaparecen para siempre, así que copia antes lo que necesites.",
+  "faq_a5": "No. Al pulsar Cambiar o cuando la dirección caduca, la dirección anterior y sus mensajes desaparecen para siempre, así que copia antes lo que necesites.",
   "faq_q6": "¿Debo usarla para cuentas importantes?",
   "faq_a6": "No. Usa TempEmail para cosas que solo necesitas una vez. Para tu banco, tu trabajo o cualquier cuenta en la que tengas que volver a entrar, usa tu dirección real, porque perderás el acceso a la temporal.",
   "privacy_updated": "Última actualización: 17 de diciembre de 2026",
@@ -41,7 +41,7 @@
   "privacy_received_title": "Los mensajes que recibes",
   "privacy_received_text": "Guardamos los correos enviados a tu dirección temporal para poder mostrártelos. Se eliminan automáticamente 24 horas después de llegar, y también cuando cambias de dirección.",
   "privacy_device_title": "En tu dispositivo",
-  "privacy_device_text": "El idioma que eliges se guarda en tu dispositivo para que la app lo recuerde la próxima vez.",
+  "privacy_device_text": "Tu idioma y tema, tu dirección actual y los mensajes que ya leíste se guardan en tu dispositivo, para que la app siga donde lo dejaste.",
   "privacy_not_title": "Lo que no hacemos",
   "privacy_not_text": "No usamos cookies de seguimiento ni mostramos anuncios, y nunca vendemos ni compartimos tus datos.",
   "privacy_sensitive_title": "Solo para lo que no es importante",
@@ -83,5 +83,13 @@
   "contact_intro": "Diseñé y desarrollé TempEmail. ¿Preguntas, ideas u oportunidades? Escríbeme.",
   "contact_email": "Correo",
   "contact_phone": "Teléfono",
-  "contact_open_failed": "No se pudo abrir el enlace"
+  "contact_open_failed": "No se pudo abrir el enlace",
+  "expires_in": "Caduca en {time}",
+  "address_expired": "Tu dirección caducó. Aquí tienes una nueva.",
+  "unread_count": {
+    "one": "1 sin leer",
+    "other": "{} sin leer"
+  },
+  "all_read": "Todo al día",
+  "dark_mode": "Modo oscuro"
 }

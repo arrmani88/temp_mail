@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mail/constants/constants.dart';
-import 'package:mail/data/sample_mails.dart';
+import 'package:mail/data/mailbox.dart';
+import 'package:mail/widgets/expiry_countdown.dart';
 import 'package:mail/widgets/common_widgets.dart';
 import 'package:mail/widgets/languages_widget.dart';
 import 'package:mail/globals/globals.dart';
@@ -60,20 +61,21 @@ class _HomeRouteState extends State<HomeRoute> {
                               const SizedBox(height: 30.0,),
                               Container(
                                 width: 500.0,
-                                decoration: BoxDecoration(border: Border.all(width: 1, color: Colors.grey)),
+                                decoration: BoxDecoration(border: Border.all(width: 1, color: Theme.of(context).colorScheme.outline)),
                                 child: Column(
                                   children: [
                                     Padding(
                                       padding: const EdgeInsets.symmetric(vertical: 15.0),
                                       child: Container(width: 60.0, child: Image.asset('assets/icons/email.png')),
                                     ),
-                                    Padding(
-                                      padding: const EdgeInsets.only(bottom: 10.0),
-                                      child: ValueListenableBuilder<String>(
-                                        valueListenable: currentAddress,
-                                        builder: (context, address, _) => SelectableText(address),
-                                      ),
-                                    )
+                                    ValueListenableBuilder<String>(
+                                      valueListenable: currentAddress,
+                                      builder: (context, address, _) => SelectableText(address),
+                                    ),
+                                    const Padding(
+                                      padding: EdgeInsets.only(top: 6.0, bottom: 12.0),
+                                      child: ExpiryCountdown(),
+                                    ),
                                   ],
                                 ),
                               ),
@@ -91,7 +93,7 @@ class _HomeRouteState extends State<HomeRoute> {
                               }, title: 'copy'.tr(), icon: Icons.copy)),
                               const SizedBox(height: 30.0),
                               Container(width: 500.0, child: RoundedButton(onPressed: () {
-                                currentAddress.value = generateAddress();
+                                changeAddress();
                                 showInfo(context, 'address_changed'.tr());
                               }, title: 'change'.tr(), icon: Icons.import_export_rounded,))
                             ],

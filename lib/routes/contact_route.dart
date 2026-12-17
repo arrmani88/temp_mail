@@ -17,6 +17,8 @@ class ContactRoute extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color primary = Theme.of(context).primaryColor;
+    // GitHub's mark is near-black, so it turns white on the dark theme.
+    final Color gitHubColor = Theme.of(context).brightness == Brightness.dark ? Colors.white : const Color(0xff181717);
     final List<_ContactLink> links = [
       _ContactLink(
         icon: Icon(Icons.mail_outline, color: primary, size: 22.0),
@@ -40,8 +42,8 @@ class ContactRoute extends StatelessWidget {
         uri: Uri.parse(kDeveloperLinkedIn),
       ),
       _ContactLink(
-        icon: const FaIcon(FontAwesomeIcons.github, color: Color(0xff181717), size: 22.0),
-        color: const Color(0xff181717),
+        icon: FaIcon(FontAwesomeIcons.github, color: gitHubColor, size: 22.0),
+        color: gitHubColor,
         label: 'GitHub',
         value: _shortUrl(kDeveloperGitHub),
         uri: Uri.parse(kDeveloperGitHub),
@@ -67,13 +69,13 @@ class ContactRoute extends StatelessWidget {
                 backgroundImage: const AssetImage('assets/images/anas_avatar.jpg'),
               ),
               const SizedBox(height: 12.0),
-              Text('contact_made_by'.tr(), style: kInfoBody.copyWith(color: Colors.grey)),
-              const Text(kDeveloperName, style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.w600, color: Colors.black87)),
+              Text('contact_made_by'.tr(), style: infoBody(context).copyWith(color: Theme.of(context).colorScheme.outline)),
+              Text(kDeveloperName, style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface)),
               const SizedBox(height: 12.0),
               Text(
                 'contact_intro'.tr(),
                 textAlign: TextAlign.center,
-                style: kInfoBody,
+                style: infoBody(context),
               ),
             ],
           ),
@@ -83,7 +85,7 @@ class ContactRoute extends StatelessWidget {
           child: Column(
             children: [
               for (int i = 0; i < links.length; i++) ...[
-                if (i > 0) const Divider(height: 1.0, indent: 76.0, endIndent: 20.0, color: Color(0xffEEEEEE)),
+                if (i > 0) Divider(height: 1.0, indent: 76.0, endIndent: 20.0, color: Theme.of(context).colorScheme.outlineVariant),
                 links[i],
               ],
             ],
@@ -123,9 +125,9 @@ class _ContactLink extends StatelessWidget {
         decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(12.0)),
         child: icon,
       ),
-      title: Text(label, style: const TextStyle(fontSize: 12.0, color: Colors.grey)),
-      subtitle: Text(value, style: const TextStyle(fontSize: 14.0, fontWeight: FontWeight.w500, color: Colors.black87)),
-      trailing: const Icon(Icons.open_in_new, size: 18.0, color: Colors.grey),
+      title: Text(label, style: TextStyle(fontSize: 12.0, color: Theme.of(context).colorScheme.outline)),
+      subtitle: Text(value, style: TextStyle(fontSize: 14.0, fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.onSurface)),
+      trailing: Icon(Icons.open_in_new, size: 18.0, color: Theme.of(context).colorScheme.outline),
     );
   }
 }

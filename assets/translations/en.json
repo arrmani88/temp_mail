@@ -27,13 +27,13 @@
   "faq_q1": "What is TempEmail?",
   "faq_a1": "TempEmail gives you a free, disposable email address. Use it whenever a website asks for an email you'd rather not share, like sign-ups, downloads or one-time codes.",
   "faq_q2": "How long does my address last?",
-  "faq_a2": "Your address works until you tap Change. Messages are deleted automatically 24 hours after they arrive.",
+  "faq_a2": "Each address lasts 24 hours. The timer under it on Home shows the time left, and when it runs out you get a new address automatically. You can also tap Change at any time.",
   "faq_q3": "Can I send emails from it?",
   "faq_a3": "No. TempEmail can only receive messages, which keeps it simple and stops it from being used to send spam.",
   "faq_q4": "Why hasn't my email arrived?",
   "faq_a4": "Emails can take a minute. Open your Inbox and tap Refresh. Some websites refuse temporary addresses; if a message never arrives, the site may be one of them.",
   "faq_q5": "Can I get an old address back?",
-  "faq_a5": "No. When you tap Change, the old address and its messages are gone for good, so copy anything you need first.",
+  "faq_a5": "No. When you tap Change or the address expires, the old address and its messages are gone for good, so copy anything you need first.",
   "faq_q6": "Should I use it for important accounts?",
   "faq_a6": "No. Use TempEmail for things you only need once. For your bank, your work or any account you'll need to log in to later, use your real address, because you'll lose access to a temporary one.",
   "privacy_updated": "Last updated: 17 December 2026",
@@ -41,7 +41,7 @@
   "privacy_received_title": "Messages you receive",
   "privacy_received_text": "We store the emails sent to your temporary address so we can show them to you. They are deleted automatically 24 hours after they arrive, and when you change your address.",
   "privacy_device_title": "On your device",
-  "privacy_device_text": "Your language choice is saved on your device so the app remembers it next time.",
+  "privacy_device_text": "Your language and theme, your current address and which messages you have read are saved on your device, so the app picks up where you left off.",
   "privacy_not_title": "What we don't do",
   "privacy_not_text": "We don't use tracking cookies or show ads, and we never sell or share your data.",
   "privacy_sensitive_title": "Keep it low-stakes",
@@ -83,5 +83,13 @@
   "contact_intro": "I designed and built TempEmail. Questions, ideas or opportunities? Get in touch.",
   "contact_email": "Email",
   "contact_phone": "Phone",
-  "contact_open_failed": "Couldn't open this link"
+  "contact_open_failed": "Couldn't open this link",
+  "expires_in": "Expires in {time}",
+  "address_expired": "Your address expired. Here's a new one.",
+  "unread_count": {
+    "one": "1 unread",
+    "other": "{} unread"
+  },
+  "all_read": "All caught up",
+  "dark_mode": "Dark mode"
 }
