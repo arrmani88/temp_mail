@@ -3,6 +3,11 @@ import 'package:flutter/material.dart';
 import 'routes/get_started_route.dart';
 import 'routes/routes_holder.dart';
 import 'routes/read_message_route.dart';
+import 'routes/faq_route.dart';
+import 'routes/privacy_policy_route.dart';
+import 'routes/feedback_route.dart';
+import 'routes/about_route.dart';
+import 'routes/contact_route.dart';
 import 'functions/device_frame.dart';
 import 'functions/functions.dart';
 import 'functions/precache_images.dart';
@@ -62,7 +67,12 @@ class _MyAppState extends State<MyApp> {
       routes: {
         '/get_started_route': (context) => const GetStartedRoute(),
         '/routes_holder': (context) => RoutesHolder(),
-        '/read_message_route': (context) => const ReadMessageRoute()
+        '/read_message_route': (context) => const ReadMessageRoute(),
+        '/faq_route': (context) => const FaqRoute(),
+        '/privacy_policy_route': (context) => const PrivacyPolicyRoute(),
+        '/feedback_route': (context) => const FeedbackRoute(),
+        '/about_route': (context) => const AboutRoute(),
+        '/contact_route': (context) => const ContactRoute(),
       },
     );
   }
