@@ -43,6 +43,7 @@ flutter:
     - assets/icons/min_gradient.png
 
     - assets/images/blank_profile_picture.jpeg
+    - assets/images/temp-mail-alpha.png
 
   fonts:
     - family: poppins
