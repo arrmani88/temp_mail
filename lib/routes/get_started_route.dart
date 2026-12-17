@@ -26,7 +26,7 @@ class GetStartedRoute extends StatelessWidget {
                           children: [
                             SizedBox(child: Align(
                               alignment: Alignment.topLeft, child:
-                              IconButton(onPressed: () {}, icon: Image.asset('assets/icons/usa_icon.png'), iconSize: 45.0, padding: const EdgeInsets.all(0),)
+                              IconButton(onPressed: () {}, icon: Image.asset('assets/icons/usa_icon.png', width: 45.0, height: 45.0), iconSize: 45.0, padding: const EdgeInsets.all(0),)
                             )),
                             Expanded(
                               child: Padding(

@@ -38,7 +38,7 @@ class _InboxRouteState extends State<InboxRoute> {
                               },
                               icon: BlocBuilder<LanguagesBloc, languages?>(
                                 builder: (context, state) {
-                                  return Image.asset(getFlagIconByState(confirmedLanguage));
+                                  return Image.asset(getFlagIconByState(confirmedLanguage), width: 45.0, height: 45.0);
                                 },
                               ),
                               iconSize: 45.0,
