@@ -60,11 +60,11 @@ class _RoutesHolderState extends State<RoutesHolder> with SingleTickerProviderSt
           child: Padding(
             padding: const EdgeInsets.all(5.0),
             child: CubertoBottomBar(
-              drawer: const CubertoDrawer(style: CubertoDrawerStyle.END_DRAWER),
+              drawer: const CubertoDrawer(style: CubertoDrawerStyle.endDrawer),
               barBorderRadius: BorderRadius.circular(15.0),
               key: const Key("BottomBar"),
               inactiveIconColor: Colors.black,
-              tabStyle: CubertoTabStyle.STYLE_FADED_BACKGROUND,
+              tabStyle: CubertoTabStyle.styleFadedBackground,
               selectedTab: currentPage,
               tabs: tabs.map((value) => TabData(
                 key: Key(value.title),
