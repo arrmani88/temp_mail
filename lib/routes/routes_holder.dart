@@ -64,36 +64,35 @@ class _RoutesHolderState extends State<RoutesHolder> with SingleTickerProviderSt
       ),
 ),
       endDrawer: MyDrawer(),
-      // The bottom safe area is replaced by barGap: removing it here stops the
-      // SafeArea below from adding it back.
-      bottomNavigationBar: MediaQuery.removePadding(
-        context: context,
-        removeBottom: true,
-        child: SafeArea(
+      // Only the side insets apply here. The top inset (status bar, notch) would
+      // leave an empty band above the bar and shorten the page, and the bottom
+      // one is replaced by barGap.
+      bottomNavigationBar: SafeArea(
+        top: false,
+        bottom: false,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: bottomBarPadding),
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: bottomBarPadding),
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(24.0, 5.0, 24.0, barGap),
-              child: ValueListenableBuilder<List<Mail>>(
-                valueListenable: inboxMails,
-                builder: (context, mails, _) => AppBottomBar(
-                  selectedIndex: currentPage,
-                  tabs: [
-                    for (final Tabs tab in tabs)
-                      AppTab(
-                        icon: tab.icon,
-                        title: tab.titleKey.tr(),
-                        badgeCount: tab.titleKey == 'inbox' ? unreadCount(mails) : 0,
-                      ),
-                  ],
-                  onTabSelected: (position) {
-                    setState(() {
-                      isLanguagesTabOpened = false;
-                      currentPage = position;
-                      tabBarController.jumpToPage(position);
-                    });
-                  },
-                ),
+            padding: EdgeInsets.fromLTRB(24.0, 5.0, 24.0, barGap),
+            child: ValueListenableBuilder<List<Mail>>(
+              valueListenable: inboxMails,
+              builder: (context, mails, _) => AppBottomBar(
+                selectedIndex: currentPage,
+                tabs: [
+                  for (final Tabs tab in tabs)
+                    AppTab(
+                      icon: tab.icon,
+                      title: tab.titleKey.tr(),
+                      badgeCount: tab.titleKey == 'inbox' ? unreadCount(mails) : 0,
+                    ),
+                ],
+                onTabSelected: (position) {
+                  setState(() {
+                    isLanguagesTabOpened = false;
+                    currentPage = position;
+                    tabBarController.jumpToPage(position);
+                  });
+                },
               ),
             ),
           ),
