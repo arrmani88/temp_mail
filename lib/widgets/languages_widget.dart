@@ -136,7 +136,10 @@ class _LanguageChoiceState extends State<LanguageChoice> {
                   child: Checkbox(
                     onChanged: (_) {},
                     value: (selectedLanguage == widget.id) ? true : false,
-                    fillColor: MaterialStateProperty.all(Theme.of(context).primaryColor),
+                    // Filled only when ticked; unticked boxes keep a teal outline.
+                    fillColor: WidgetStateProperty.resolveWith((states) =>
+                        states.contains(WidgetState.selected) ? Theme.of(context).primaryColor : Colors.transparent),
+                    side: BorderSide(color: Theme.of(context).primaryColor, width: 2.0),
                   ),
                 )
               ],

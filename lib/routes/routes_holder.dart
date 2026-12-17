@@ -24,8 +24,8 @@ class _RoutesHolderState extends State<RoutesHolder> with SingleTickerProviderSt
   void initState() {
     super.initState();
     currentPage = 0;
-    tabs.add(Tabs(Icons.home, 'home'.tr()));
-    tabs.add(Tabs(Icons.inbox, 'inbox'.tr()));
+    tabs.add(Tabs(Icons.home, 'home'));
+    tabs.add(Tabs(Icons.inbox, 'inbox'));
     tabBarController = PageController(initialPage: 0);
   }
 
@@ -68,9 +68,9 @@ class _RoutesHolderState extends State<RoutesHolder> with SingleTickerProviderSt
               tabStyle: CubertoTabStyle.styleFadedBackground,
               selectedTab: currentPage,
               tabs: tabs.map((value) => TabData(
-                key: Key(value.title),
+                key: Key(value.titleKey),
                 iconData: value.icon,
-                title: value.title,
+                title: value.titleKey.tr(),
                 tabColor: const Color(0xff6AE0D9),
                 tabGradient: getGradient())
               ).toList(),
@@ -97,8 +97,9 @@ class _RoutesHolderState extends State<RoutesHolder> with SingleTickerProviderSt
 
 class Tabs {
   final IconData icon;
-  final String title;
-  Tabs(this.icon, this.title);
+  /// Translation key, translated in build() so the label follows language changes.
+  final String titleKey;
+  Tabs(this.icon, this.titleKey);
 }
 
 getGradient() {
