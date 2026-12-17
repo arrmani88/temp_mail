@@ -50,7 +50,7 @@ class _MyAppState extends State<MyApp> {
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
       locale: context.locale,
-      title: 'Flutter Demo',
+      title: 'TempEmail',
       theme: ThemeData(
         primaryColor: const Color(0xff50C2C9),
         canvasColor: const Color(0xffE5E5E5),
