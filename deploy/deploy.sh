@@ -3,12 +3,16 @@
 #
 #   ./deploy/deploy.sh
 #
-# It connects to the SSH host "tempemail-vps", which you define once in
-# ~/.ssh/config. To use another, set DEPLOY_TARGET:
+# The VPS's proxy (a project of its own, in ~/proxy on the server) serves the
+# folder at https://tempemail.elboudali.dev. A new upload shows at once, with
+# no restart.
+#
+# It connects to the SSH host "vps", which you define once in ~/.ssh/config.
+# To use another, set DEPLOY_TARGET:
 #   DEPLOY_TARGET=me@203.0.113.7 ./deploy/deploy.sh
 set -euo pipefail
 
-TARGET="${DEPLOY_TARGET:-tempemail-vps}"
+TARGET="${DEPLOY_TARGET:-vps}"
 REMOTE_DIR="/var/www/tempemail"
 FLUTTER="${FLUTTER:-$(command -v flutter || echo "$HOME/development/flutter/bin/flutter")}"
 
