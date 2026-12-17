@@ -1,9 +1,6 @@
-import 'dart:ui' as ui;
+import 'package:flutter/widgets.dart';
 
-late double kScreenWidth;
-late double kScreenHeight;
-
-void getScreenDimensions () {
-  kScreenHeight = ui.window.physicalSize.height / ui.window.devicePixelRatio;
-  kScreenWidth = ui.window.physicalSize.width / ui.window.devicePixelRatio;
-}
+// Live screen size, read from the layout so it stays correct when the window
+// is resized or the device changes (e.g. Chrome's device mode).
+double screenWidth(BuildContext context) => MediaQuery.sizeOf(context).width;
+double screenHeight(BuildContext context) => MediaQuery.sizeOf(context).height;

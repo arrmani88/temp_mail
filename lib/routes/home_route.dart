@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:mail/constants/constants.dart';
 import 'package:mail/data/sample_mails.dart';
 import 'package:mail/widgets/common_widgets.dart';
@@ -20,13 +21,12 @@ class _HomeRouteState extends State<HomeRoute> {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        Image.asset('assets/icons/min_corner_circles.png', width: kScreenWidth * 0.5, fit: BoxFit.fitWidth),
+        Image.asset('assets/icons/min_corner_circles.png', width: screenWidth(context) * 0.5, fit: BoxFit.fitWidth),
         SafeArea(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 15.0),
             child: Center(
               child: SizedBox(
-                height: kScreenHeight,
                 width: 500.0,
                 child: Column(
                   mainAxisSize: MainAxisSize.max,
@@ -67,17 +67,33 @@ class _HomeRouteState extends State<HomeRoute> {
                                       padding: const EdgeInsets.symmetric(vertical: 15.0),
                                       child: Container(width: 60.0, child: Image.asset('assets/icons/email.png')),
                                     ),
-                                    const Padding(
-                                      padding: EdgeInsets.only(bottom: 10.0),
-                                      child: Text(kSampleAddress),
+                                    Padding(
+                                      padding: const EdgeInsets.only(bottom: 10.0),
+                                      child: ValueListenableBuilder<String>(
+                                        valueListenable: currentAddress,
+                                        builder: (context, address, _) => SelectableText(address),
+                                      ),
                                     )
                                   ],
                                 ),
                               ),
                               const SizedBox(height: 30.0),
-                              Container(width: 500.0, child: RoundedButton(onPressed: () {}, title: 'copy'.tr(), icon: Icons.copy)),
+                              Container(width: 500.0, child: RoundedButton(onPressed: () async {
+                                try {
+                                  await Clipboard.setData(ClipboardData(text: currentAddress.value));
+                                  if (!context.mounted) return;
+                                  showInfo(context, 'address_copied'.tr());
+                                } catch (_) {
+                                  // Browsers block the clipboard on non-HTTPS pages.
+                                  if (!context.mounted) return;
+                                  showInfo(context, 'copy_failed'.tr(), isError: true);
+                                }
+                              }, title: 'copy'.tr(), icon: Icons.copy)),
                               const SizedBox(height: 30.0),
-                              Container(width: 500.0, child: RoundedButton(onPressed: () {}, title: 'change'.tr(), icon: Icons.import_export_rounded,))
+                              Container(width: 500.0, child: RoundedButton(onPressed: () {
+                                currentAddress.value = generateAddress();
+                                showInfo(context, 'address_changed'.tr());
+                              }, title: 'change'.tr(), icon: Icons.import_export_rounded,))
                             ],
                           ),
                         ),

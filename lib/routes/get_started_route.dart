@@ -11,7 +11,7 @@ class GetStartedRoute extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          Image.asset('assets/icons/min_corner_circles.png', width: kScreenWidth * 0.5, fit: BoxFit.fitWidth),
+          Image.asset('assets/icons/min_corner_circles.png', width: screenWidth(context) * 0.5, fit: BoxFit.fitWidth),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 15.0),
@@ -36,7 +36,7 @@ class GetStartedRoute extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
                                     const SizedBox(height: 50.0,),
-                                    Center(child: Image.asset('assets/icons/message_sent.png', height: kScreenHeight * 0.25,)),
+                                    Center(child: Image.asset('assets/icons/message_sent.png', height: screenHeight(context) * 0.25,)),
                                     const SizedBox(height: 20.0,),
                                     Center(child: Text('get_started_title'.tr(), textAlign: TextAlign.center, style: const TextStyle(fontSize: 20.0))),
                                     Padding(

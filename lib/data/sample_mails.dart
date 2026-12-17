@@ -1,7 +1,37 @@
 // Sample content shown until the app is connected to a real mail service.
 // All senders are fictional and use the reserved `.example` domain.
 
+import 'dart:math';
+import 'package:flutter/foundation.dart';
+
 const String kSampleAddress = 'lucky.otter.4821@tempinbox.example';
+const String kAddressDomain = 'tempinbox.example';
+
+/// The address currently shown in the app. "Change" replaces it.
+final ValueNotifier<String> currentAddress = ValueNotifier<String>(kSampleAddress);
+
+const List<String> _adjectives = [
+  'brave', 'calm', 'clever', 'cosy', 'eager', 'gentle', 'happy', 'jolly',
+  'lucky', 'mellow', 'nimble', 'quiet', 'rapid', 'shiny', 'sunny', 'witty',
+];
+const List<String> _animals = [
+  'badger', 'beaver', 'falcon', 'fox', 'heron', 'koala', 'lynx', 'otter',
+  'owl', 'panda', 'puffin', 'quokka', 'raven', 'seal', 'tiger', 'wombat',
+];
+final Random _random = Random();
+
+/// A new random address such as "brave.koala.5093@tempinbox.example",
+/// always different from the current one.
+String generateAddress() {
+  String address;
+  do {
+    final adjective = _adjectives[_random.nextInt(_adjectives.length)];
+    final animal = _animals[_random.nextInt(_animals.length)];
+    final number = 1000 + _random.nextInt(9000);
+    address = '$adjective.$animal.$number@$kAddressDomain';
+  } while (address == currentAddress.value);
+  return address;
+}
 
 class Mail {
   final String senderName;
@@ -11,6 +41,9 @@ class Mail {
   final int minutesAgo;
   final bool isUnread;
 
+  /// Set for messages that arrive while the app is open (see [checkForNewMail]).
+  final DateTime? arrivedAt;
+
   const Mail({
     required this.senderName,
     required this.senderAddress,
@@ -18,13 +51,28 @@ class Mail {
     required this.body,
     required this.minutesAgo,
     this.isUnread = false,
+    this.arrivedAt,
   });
 
-  DateTime get receivedAt => DateTime.now().subtract(Duration(minutes: minutesAgo));
+  DateTime get receivedAt => arrivedAt ?? _loadedAt.subtract(Duration(minutes: minutesAgo));
+
+  /// A copy of this message, delivered right now and unread.
+  Mail arrivedNow() => Mail(
+        senderName: senderName,
+        senderAddress: senderAddress,
+        subject: subject,
+        body: body,
+        minutesAgo: 0,
+        isUnread: true,
+        arrivedAt: DateTime.now(),
+      );
 
   /// Body text on a single line, for the inbox preview.
   String get preview => body.replaceAll(RegExp(r'\s+'), ' ').trim();
 }
+
+/// When the app was opened; sample message times are counted back from it.
+final DateTime _loadedAt = DateTime.now();
 
 String _twoDigits(int n) => n.toString().padLeft(2, '0');
 
@@ -249,5 +297,82 @@ const List<Mail> kSampleMails = [
         'next day.\n\n'
         'See you tomorrow,\n'
         'Brightpath Academy',
+  ),
+];
+
+/// The inbox as currently shown. Refresh adds new messages at the top.
+final ValueNotifier<List<Mail>> inboxMails = ValueNotifier<List<Mail>>(List<Mail>.of(kSampleMails));
+
+int _nextIncoming = 0;
+
+/// Simulates checking the server: after a short delay, delivers the next
+/// pending sample message (or returns null when there is nothing new).
+Future<Mail?> checkForNewMail() async {
+  await Future<void>.delayed(const Duration(milliseconds: 900));
+  if (_nextIncoming >= _incomingMails.length) return null;
+  final Mail mail = _incomingMails[_nextIncoming++].arrivedNow();
+  inboxMails.value = [mail, ...inboxMails.value];
+  return mail;
+}
+
+/// Messages delivered one by one when the user taps Refresh.
+const List<Mail> _incomingMails = [
+  Mail(
+    senderName: 'Snapfolio',
+    senderAddress: 'no-reply@snapfolio.example',
+    subject: 'Your verification code: 731 604',
+    minutesAgo: 0,
+    body: 'Hi,\n\n'
+        'Here is your Snapfolio verification code:\n\n'
+        '731 604\n\n'
+        'Enter it in the app to confirm your email address. The code expires '
+        'in 15 minutes.\n\n'
+        'Didn\'t request this? Someone may have typed your address by mistake. '
+        'You can ignore this email.',
+  ),
+  Mail(
+    senderName: 'Tablebook',
+    senderAddress: 'bookings@tablebook.example',
+    subject: 'Table for 2 confirmed: Saturday at 8:00 PM',
+    minutesAgo: 0,
+    body: 'Your table is booked!\n\n'
+        'Restaurant: Olive & Thyme\n'
+        'Date: Saturday, 8:00 PM\n'
+        'Guests: 2\n'
+        'Booking reference: TB-30417\n\n'
+        'Need to change or cancel? You can do it for free up to 2 hours '
+        'before your booking:\n'
+        'https://tablebook.example/b/TB-30417\n\n'
+        'Enjoy your meal!\n'
+        'Tablebook',
+  ),
+  Mail(
+    senderName: 'Quillpad',
+    senderAddress: 'welcome@quillpad.example',
+    subject: 'Welcome to Quillpad: 3 tips to get started',
+    minutesAgo: 0,
+    body: 'Welcome to Quillpad!\n\n'
+        'Here are three tips to get the most out of it:\n\n'
+        '1. Press / anywhere to insert headings, lists and checkboxes.\n'
+        '2. Drag notes onto each other to create folders.\n'
+        '3. Turn on offline mode in Settings to write without a connection.\n\n'
+        'Open your first note:\n'
+        'https://quillpad.example/start\n\n'
+        'Happy writing,\n'
+        'The Quillpad team',
+  ),
+  Mail(
+    senderName: 'PollPal',
+    senderAddress: 'rewards@pollpal.example',
+    subject: 'Thanks for your answers! Here is your reward',
+    minutesAgo: 0,
+    body: 'Thank you for completing our 5-minute survey about streaming '
+        'habits.\n\n'
+        'As promised, here is your \$5 gift code:\n\n'
+        'PP5-RW82-KD41\n\n'
+        'Redeem it at https://pollpal.example/redeem before the end of the '
+        'month.\n\n'
+        'We may invite you to more surveys in the future. You can opt out at '
+        'any time from your profile.',
   ),
 ];

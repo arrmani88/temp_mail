@@ -17,5 +17,10 @@
   "back": "Zurück",
   "get_started": "Los geht's",
   "get_started_title": "Ihr Postfach, ganz ohne Spam",
-  "get_started_text": "Erhalten Sie mit einem Tipp eine kostenlose, temporäre E-Mail-Adresse. Nutzen Sie sie für Anmeldungen, Kontobestätigungen oder Downloads und halten Sie Ihre echte Adresse privat."
+  "get_started_text": "Erhalten Sie mit einem Tipp eine kostenlose, temporäre E-Mail-Adresse. Nutzen Sie sie für Anmeldungen, Kontobestätigungen oder Downloads und halten Sie Ihre echte Adresse privat.",
+  "address_copied": "Adresse in die Zwischenablage kopiert",
+  "address_changed": "Neue Adresse erstellt",
+  "copy_failed": "Kopieren nicht möglich. Markieren Sie die Adresse und kopieren Sie sie manuell.",
+  "new_message": "Neue Nachricht erhalten",
+  "no_new_messages": "Keine neuen Nachrichten"
 }

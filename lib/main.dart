@@ -1,6 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:mail/constants/constants.dart';
 import 'routes/get_started_route.dart';
 import 'routes/routes_holder.dart';
 import 'routes/read_message_route.dart';
@@ -29,7 +28,6 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    getScreenDimensions();
   }
 
   @override

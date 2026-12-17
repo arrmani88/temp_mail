@@ -13,11 +13,26 @@ class InboxRoute extends StatefulWidget {
   @override State<InboxRoute> createState() => _InboxRouteState();
 }
 class _InboxRouteState extends State<InboxRoute> {
+  bool _refreshing = false;
+
+  Future<void> _refresh() async {
+    if (_refreshing) return;
+    setState(() => _refreshing = true);
+    final Mail? mail = await checkForNewMail();
+    if (!mounted) return;
+    setState(() => _refreshing = false);
+    if (mail == null) {
+      showInfo(context, 'no_new_messages'.tr(), icon: Icons.inbox);
+    } else {
+      showInfo(context, 'new_message'.tr(), icon: Icons.mark_email_unread);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        Image.asset('assets/icons/min_corner_circles.png', width: kScreenWidth * 0.5, fit: BoxFit.fitWidth),
+        Image.asset('assets/icons/min_corner_circles.png', width: screenWidth(context) * 0.5, fit: BoxFit.fitWidth),
         SingleChildScrollView(
           child: SafeArea(
             child: Padding(
@@ -54,11 +69,21 @@ class _InboxRouteState extends State<InboxRoute> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
-                            SmallButton(onPressed: () {}, title: 'refresh'.tr(), icon: Icons.refresh),
+                            if (_refreshing)
+                              Padding(
+                                padding: const EdgeInsets.only(right: 12.0),
+                                child: SizedBox(width: 20.0, height: 20.0, child: CircularProgressIndicator(strokeWidth: 2.5, color: Theme.of(context).primaryColor)),
+                              ),
+                            SmallButton(onPressed: _refresh, title: 'refresh'.tr(), icon: Icons.refresh),
                           ],
                         ),
                       ),
-                      ...kSampleMails.map((mail) => MailWidget(mail: mail)),
+                      ValueListenableBuilder<List<Mail>>(
+                        valueListenable: inboxMails,
+                        builder: (context, mails, _) => Column(
+                          children: mails.map((mail) => MailWidget(mail: mail)).toList(),
+                        ),
+                      ),
                       const SizedBox(height: 5.0)
                     ],
                   ),

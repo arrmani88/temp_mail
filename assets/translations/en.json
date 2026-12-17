@@ -17,5 +17,10 @@
   "back": "Back",
   "get_started": "Get started",
   "get_started_title": "Your inbox, without the spam",
-  "get_started_text": "Get a free, disposable email address in one tap. Use it to sign up, verify accounts or download files, and keep your real inbox private."
+  "get_started_text": "Get a free, disposable email address in one tap. Use it to sign up, verify accounts or download files, and keep your real inbox private.",
+  "address_copied": "Address copied to clipboard",
+  "address_changed": "New address created",
+  "copy_failed": "Couldn't copy. Select the address and copy it manually.",
+  "new_message": "New message received",
+  "no_new_messages": "No new messages"
 }

@@ -17,5 +17,10 @@
   "back": "Volver",
   "get_started": "Empezar",
   "get_started_title": "Tu bandeja de entrada, sin spam",
-  "get_started_text": "Consigue una dirección de correo temporal y gratuita con un solo toque. Úsala para registrarte, verificar cuentas o descargar archivos, y mantén tu correo real en privado."
+  "get_started_text": "Consigue una dirección de correo temporal y gratuita con un solo toque. Úsala para registrarte, verificar cuentas o descargar archivos, y mantén tu correo real en privado.",
+  "address_copied": "Dirección copiada al portapapeles",
+  "address_changed": "Nueva dirección creada",
+  "copy_failed": "No se pudo copiar. Selecciona la dirección y cópiala manualmente.",
+  "new_message": "Nuevo mensaje recibido",
+  "no_new_messages": "No hay mensajes nuevos"
 }

@@ -19,7 +19,6 @@ class _RoutesHolderState extends State<RoutesHolder> with SingleTickerProviderSt
   late int currentPage;
   late PageController tabBarController;
   late List<Tabs> tabs = [];
-  double bottomBarPadding = kScreenWidth > 500.0 ? (kScreenWidth - 500.0) * 0.5 : 0.0;
 
   @override
   void initState() {
@@ -41,6 +40,8 @@ class _RoutesHolderState extends State<RoutesHolder> with SingleTickerProviderSt
 
   @override
   Widget build(BuildContext context) {
+    final double width = screenWidth(context);
+    final double bottomBarPadding = width > 500.0 ? (width - 500.0) * 0.5 : 0.0;
     return Scaffold(
       body: BlocProvider(
         create: (context) => LanguagesBloc(),

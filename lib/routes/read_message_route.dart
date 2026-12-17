@@ -15,7 +15,7 @@ class ReadMessageRoute extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          Image.asset('assets/icons/min_corner_circles.png', width: kScreenWidth * 0.5, fit: BoxFit.fitWidth),
+          Image.asset('assets/icons/min_corner_circles.png', width: screenWidth(context) * 0.5, fit: BoxFit.fitWidth),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 15.0),
@@ -55,7 +55,7 @@ class ReadMessageRoute extends StatelessWidget {
                                   Text('from'.tr() + mail.senderName, style: headerStyle.copyWith(fontWeight: FontWeight.w600)),
                                   Text(mail.senderAddress, style: headerStyle.copyWith(color: Colors.grey)),
                                   const SizedBox(height: 4.0),
-                                  Text('to'.tr() + kSampleAddress, style: headerStyle),
+                                  Text('to'.tr() + currentAddress.value, style: headerStyle),
                                   Text('date'.tr() + formatDateTime(mail.receivedAt), style: headerStyle),
                                 ],
                               )),

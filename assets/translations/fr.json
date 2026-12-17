@@ -17,5 +17,10 @@
   "back": "Retour",
   "get_started": "Commencer",
   "get_started_title": "Votre boîte mail, sans le spam",
-  "get_started_text": "Obtenez une adresse e-mail temporaire et gratuite en un seul geste. Utilisez-la pour vous inscrire, valider un compte ou télécharger un fichier, et gardez votre vraie adresse privée."
+  "get_started_text": "Obtenez une adresse e-mail temporaire et gratuite en un seul geste. Utilisez-la pour vous inscrire, valider un compte ou télécharger un fichier, et gardez votre vraie adresse privée.",
+  "address_copied": "Adresse copiée dans le presse-papiers",
+  "address_changed": "Nouvelle adresse créée",
+  "copy_failed": "Impossible de copier. Sélectionnez l'adresse et copiez-la manuellement.",
+  "new_message": "Nouveau message reçu",
+  "no_new_messages": "Aucun nouveau message"
 }
