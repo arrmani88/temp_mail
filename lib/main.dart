@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'routes/get_started_route.dart';
 import 'routes/routes_holder.dart';
 import 'routes/read_message_route.dart';
+import 'functions/device_frame.dart';
 import 'functions/functions.dart';
 import 'functions/precache_images.dart';
 import 'globals/globals.dart';
@@ -51,6 +52,7 @@ class _MyAppState extends State<MyApp> {
       supportedLocales: context.supportedLocales,
       locale: context.locale,
       title: 'TempEmail',
+      builder: applyDeviceFrameInsets,
       theme: ThemeData(
         primaryColor: const Color(0xff50C2C9),
         canvasColor: const Color(0xffE5E5E5),

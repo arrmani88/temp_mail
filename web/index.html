@@ -38,17 +38,144 @@
   <title>TempEmail</title>
   <link rel="manifest" href="manifest.json">
 
-  <!-- Loading screen, shown until Flutter draws its first frame. -->
+  <!--
+    On screens with room for it, the app is shown inside an iPhone frame. On
+    phones and small windows it fills the page instead. The `framed` class on
+    <html> switches between the two, and lib/functions/device_frame_web.dart
+    reads deviceFrameInsets() so the app keeps clear of the frame's status bar
+    and home indicator.
+  -->
+  <script>
+    (function () {
+      var framed = window.matchMedia('(min-width: 600px) and (min-height: 640px)');
+      function update() {
+        document.documentElement.classList.toggle('framed', framed.matches);
+      }
+      update();
+      framed.addEventListener('change', update);
+      // [top, bottom] in logical pixels, as an iPhone 15 reports its safe area.
+      window.deviceFrameInsets = function () {
+        return framed.matches ? [59, 34] : [0, 0];
+      };
+    })();
+  </script>
+
   <style>
     html, body {
       margin: 0;
       height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
       background: #FEF7FF;
     }
-    #loading {
+    #stage {
       position: fixed;
       inset: 0;
-      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #device {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    #screen {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #FEF7FF;
+    }
+    #app {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    html:not(.framed) .frame-only {
+      display: none !important;
+    }
+
+    /* The iPhone frame: a 393 x 852 screen (iPhone 15) with a 12px bezel,
+       shortened to fit windows that are less than 900px tall. */
+    html.framed body {
+      background: radial-gradient(ellipse at 50% 0%, #F3FBFB 0%, #E3EBEE 70%);
+    }
+    html.framed #device {
+      width: 417px;
+      height: min(876px, calc(100vh - 48px));
+      border-radius: 64px;
+      background: #1B1B1D;
+      box-shadow:
+        inset 0 0 0 1.5px #48484C,
+        0 0 0 1px #2A2A2C,
+        0 50px 100px -30px rgba(20, 40, 60, 0.35),
+        0 30px 60px -30px rgba(20, 40, 60, 0.30);
+    }
+    html.framed #screen {
+      inset: 12px;
+      border-radius: 52px;
+    }
+    .side-button {
+      position: absolute;
+      width: 4px;
+      background: #2C2C2E;
+    }
+    .side-button.left { left: -3px; border-radius: 2px 0 0 2px; }
+    .side-button.right { right: -3px; border-radius: 0 2px 2px 0; }
+    .side-button.action { top: 120px; height: 34px; }
+    .side-button.volume-up { top: 180px; height: 64px; }
+    .side-button.volume-down { top: 258px; height: 64px; }
+    .side-button.power { top: 216px; height: 100px; }
+
+    /* Drawn over the app; taps go through to it. */
+    #status-bar, #island, #home-indicator {
+      position: absolute;
+      z-index: 3;
+      pointer-events: none;
+    }
+    #status-bar {
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 59px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #000;
+      font: 600 17px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      letter-spacing: -0.2px;
+    }
+    #status-bar > div {
+      width: calc(50% - 62px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+    #island {
+      top: 11px;
+      left: 50%;
+      width: 125px;
+      height: 37px;
+      margin-left: -62.5px;
+      border-radius: 19px;
+      background: #000;
+    }
+    #home-indicator {
+      bottom: 8px;
+      left: 50%;
+      width: 134px;
+      height: 5px;
+      margin-left: -67px;
+      border-radius: 3px;
+      background: #000;
+    }
+
+    /* Loading screen, shown until Flutter draws its first frame. */
+    #loading {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -83,11 +210,58 @@
   </style>
 </head>
 <body>
-  <div id="loading" role="progressbar" aria-label="Loading" aria-busy="true">
-    <img class="logo" src="assets/assets/images/temp-mail-alpha.png" alt="">
-    <div class="spinner"></div>
+  <div id="stage">
+    <div id="device">
+      <span class="side-button left action frame-only"></span>
+      <span class="side-button left volume-up frame-only"></span>
+      <span class="side-button left volume-down frame-only"></span>
+      <span class="side-button right power frame-only"></span>
+      <div id="screen">
+        <!-- Flutter renders the app in here (see flutter_bootstrap.js). -->
+        <div id="app"></div>
+        <div id="loading" role="progressbar" aria-label="Loading" aria-busy="true">
+          <img class="logo" src="assets/assets/images/temp-mail-alpha.png" alt="">
+          <div class="spinner"></div>
+        </div>
+        <div id="status-bar" class="frame-only" aria-hidden="true">
+          <div id="clock">9:41</div>
+          <div>
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor">
+              <rect x="0" y="8" width="3" height="4" rx="1"/>
+              <rect x="5" y="5.5" width="3" height="6.5" rx="1"/>
+              <rect x="10" y="3" width="3" height="9" rx="1"/>
+              <rect x="15" y="0" width="3" height="12" rx="1"/>
+            </svg>
+            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M1.5 4.6a9.2 9.2 0 0 1 13 0"/>
+              <path d="M4.2 7.3a5.4 5.4 0 0 1 7.6 0"/>
+              <circle cx="8" cy="10.3" r="1.4" fill="currentColor" stroke="none"/>
+            </svg>
+            <svg width="27" height="13" viewBox="0 0 27 13">
+              <rect x="0.5" y="0.5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-opacity="0.4"/>
+              <rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/>
+              <path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2Z" fill="currentColor" fill-opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+        <div id="island" class="frame-only"></div>
+        <div id="home-indicator" class="frame-only"></div>
+      </div>
+    </div>
   </div>
   <script>
+    // The frame's clock shows the visitor's local time.
+    (function () {
+      var clock = document.getElementById('clock');
+      function tick() {
+        clock.textContent = new Date()
+          .toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+          .replace(/\s*[ap]\.?\s?m\.?$/i, '');
+      }
+      tick();
+      setInterval(tick, 10000);
+    })();
+
     // Flutter fires this event on `window` once the app has drawn its first frame.
     window.addEventListener('flutter-first-frame', function () {
       var loading = document.getElementById('loading');

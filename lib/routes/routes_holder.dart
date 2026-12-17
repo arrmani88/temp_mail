@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:cuberto_bottom_bar/cuberto_bottom_bar.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -42,6 +44,11 @@ class _RoutesHolderState extends State<RoutesHolder> with SingleTickerProviderSt
   Widget build(BuildContext context) {
     final double width = screenWidth(context);
     final double bottomBarPadding = width > 500.0 ? (width - 500.0) * 0.5 : 0.0;
+    // Space between the bar and the bottom of the screen. Where there is a
+    // home indicator (iPhones, and the iPhone frame on computers) the bar sits
+    // lower than the safe area, as iOS tab bars do, but stays clear of the
+    // indicator itself. Elsewhere it keeps a 5px margin.
+    final double barGap = math.max(5.0, MediaQuery.paddingOf(context).bottom - 12.0);
     return Scaffold(
       body: BlocProvider(
         create: (context) => LanguagesBloc(),
@@ -55,32 +62,38 @@ class _RoutesHolderState extends State<RoutesHolder> with SingleTickerProviderSt
       ),
 ),
       endDrawer: MyDrawer(),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: bottomBarPadding),
+      // The bottom safe area is replaced by barGap: removing it here also stops
+      // CubertoBottomBar's own SafeArea from adding it back inside the bar.
+      bottomNavigationBar: MediaQuery.removePadding(
+        context: context,
+        removeBottom: true,
+        child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.all(5.0),
-            child: CubertoBottomBar(
-              drawer: const CubertoDrawer(style: CubertoDrawerStyle.endDrawer),
-              barBorderRadius: BorderRadius.circular(15.0),
-              key: const Key("BottomBar"),
-              inactiveIconColor: Colors.black,
-              tabStyle: CubertoTabStyle.styleFadedBackground,
-              selectedTab: currentPage,
-              tabs: tabs.map((value) => TabData(
-                key: Key(value.titleKey),
-                iconData: value.icon,
-                title: value.titleKey.tr(),
-                tabColor: const Color(0xff6AE0D9),
-                tabGradient: getGradient())
-              ).toList(),
-              onTabChangedListener: (position, title, color) {
-                setState(() {
-                  isLanguagesTabOpened = false;
-                  currentPage = position;
-                  tabBarController.jumpToPage(position);
-                });
-              },
+            padding: EdgeInsets.symmetric(horizontal: bottomBarPadding),
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(24.0, 5.0, 24.0, barGap),
+              child: CubertoBottomBar(
+                drawer: const CubertoDrawer(style: CubertoDrawerStyle.endDrawer),
+                barBorderRadius: BorderRadius.circular(15.0),
+                key: const Key("BottomBar"),
+                inactiveIconColor: Colors.black,
+                tabStyle: CubertoTabStyle.styleFadedBackground,
+                selectedTab: currentPage,
+                tabs: tabs.map((value) => TabData(
+                  key: Key(value.titleKey),
+                  iconData: value.icon,
+                  title: value.titleKey.tr(),
+                  tabColor: const Color(0xff6AE0D9),
+                  tabGradient: getGradient())
+                ).toList(),
+                onTabChangedListener: (position, title, color) {
+                  setState(() {
+                    isLanguagesTabOpened = false;
+                    currentPage = position;
+                    tabBarController.jumpToPage(position);
+                  });
+                },
+              ),
             ),
           ),
         ),
