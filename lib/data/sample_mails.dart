@@ -4,31 +4,28 @@
 import 'dart:math';
 import 'package:flutter/foundation.dart';
 
-const String kSampleAddress = 'lucky.otter.4821@tempinbox.example';
+const String kSampleAddress = 'otter42@tempinbox.example';
 const String kAddressDomain = 'tempinbox.example';
 
 /// The address currently shown in the app. "Change" replaces it.
 final ValueNotifier<String> currentAddress = ValueNotifier<String>(kSampleAddress);
 
-const List<String> _adjectives = [
-  'brave', 'calm', 'clever', 'cosy', 'eager', 'gentle', 'happy', 'jolly',
-  'lucky', 'mellow', 'nimble', 'quiet', 'rapid', 'shiny', 'sunny', 'witty',
-];
-const List<String> _animals = [
-  'badger', 'beaver', 'falcon', 'fox', 'heron', 'koala', 'lynx', 'otter',
-  'owl', 'panda', 'puffin', 'quokka', 'raven', 'seal', 'tiger', 'wombat',
+const List<String> _words = [
+  'badger', 'beaver', 'breeze', 'cedar', 'cloud', 'comet', 'coral', 'echo',
+  'ember', 'falcon', 'fox', 'frost', 'heron', 'koala', 'lynx', 'maple',
+  'meadow', 'nova', 'orbit', 'otter', 'owl', 'panda', 'pebble', 'pixel',
+  'puffin', 'quokka', 'raven', 'river', 'seal', 'storm', 'tiger', 'wombat',
 ];
 final Random _random = Random();
 
-/// A new random address such as "brave.koala.5093@tempinbox.example",
-/// always different from the current one.
+/// A new random address: one word and a two-digit number, such as
+/// "koala57@tempinbox.example", always different from the current one.
 String generateAddress() {
   String address;
   do {
-    final adjective = _adjectives[_random.nextInt(_adjectives.length)];
-    final animal = _animals[_random.nextInt(_animals.length)];
-    final number = 1000 + _random.nextInt(9000);
-    address = '$adjective.$animal.$number@$kAddressDomain';
+    final word = _words[_random.nextInt(_words.length)];
+    final number = 10 + _random.nextInt(90);
+    address = '$word$number@$kAddressDomain';
   } while (address == currentAddress.value);
   return address;
 }
@@ -233,7 +230,7 @@ const List<Mail> kSampleMails = [
     senderAddress: 'notifications@devforum.example',
     subject: 'New reply to "Flutter web build shows a blank page"',
     minutesAgo: 95,
-    body: 'Hi lucky_otter,\n\n'
+    body: 'Hi otter42,\n\n'
         'sam_k replied to your question "Flutter web build shows a blank page":\n\n'
         '"This usually happens when the old index.html template is still in '
         'the web folder. Back it up, delete it and run '
