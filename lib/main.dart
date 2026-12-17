@@ -3,10 +3,24 @@ import 'package:flutter/material.dart';
 import 'routes/get_started_route.dart';
 import 'routes/routes_holder.dart';
 import 'routes/read_message_route.dart';
+import 'functions/functions.dart';
+import 'functions/precache_images.dart';
+import 'globals/globals.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await EasyLocalization.ensureInitialized();
+  await Future.wait([
+    EasyLocalization.ensureInitialized(),
+    // Download the first screen's images before the app starts, so the loading
+    // screen in web/index.html (removed on the first frame) never reveals a
+    // page with images still missing. All four flags are included because the
+    // starting language isn't known yet; the language panel shows them too.
+    precacheAssetImages([
+      'assets/icons/min_corner_circles.png',
+      'assets/icons/email.png',
+      for (final language in languages.values) getFlagIconByState(language),
+    ]),
+  ]);
   runApp(EasyLocalization(
     supportedLocales: const [Locale('fr'), Locale('es'), Locale('en'), Locale('de')],
     // fallbackLocale: const Locale('en'),
