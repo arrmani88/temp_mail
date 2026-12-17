@@ -1,5 +1,5 @@
 {
-  "your_email_address": "Votre adresse email",
+  "your_email_address": "Votre adresse e-mail",
   "copy": "Copier",
   "change": "Changer",
   "home": "Accueil",
@@ -8,10 +8,14 @@
   "refresh": "Actualiser",
   "menu": "Menu",
   "privacy_policy": "Politique de confidentialité",
-  "feedback": "Feedback",
-  "share_this_app": "Partager cette app",
-  "about_us": "À propos de nous",
-  "from": "de: ",
-  "date": "date: ",
-  "back": "Retour"
+  "feedback": "Votre avis",
+  "share_this_app": "Partager l'application",
+  "about_us": "À propos",
+  "from": "De : ",
+  "to": "À : ",
+  "date": "Date : ",
+  "back": "Retour",
+  "get_started": "Commencer",
+  "get_started_title": "Votre boîte mail, sans le spam",
+  "get_started_text": "Obtenez une adresse e-mail temporaire et gratuite en un seul geste. Utilisez-la pour vous inscrire, valider un compte ou télécharger un fichier, et gardez votre vraie adresse privée."
 }

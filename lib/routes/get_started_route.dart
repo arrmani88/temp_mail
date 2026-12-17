@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:mail/constants/constants.dart';
 import 'package:mail/widgets/common_widgets.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class GetStartedRoute extends StatelessWidget {
   const GetStartedRoute({Key? key}) : super(key: key);
-  final String text = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Interdum dictum tempus, interdum at dignissim metus. Ultricies sed nunc.';
 
   @override
   Widget build(BuildContext context) {
@@ -38,18 +38,18 @@ class GetStartedRoute extends StatelessWidget {
                                     const SizedBox(height: 50.0,),
                                     Center(child: Image.asset('assets/icons/message_sent.png', height: kScreenHeight * 0.25,)),
                                     const SizedBox(height: 20.0,),
-                                    const Center(child: Text('What is Lorem Ipsum ?', style: TextStyle(fontSize: 20.0))),
+                                    Center(child: Text('get_started_title'.tr(), textAlign: TextAlign.center, style: const TextStyle(fontSize: 20.0))),
                                     Padding(
                                       padding: const EdgeInsets.symmetric(vertical: 25.0),
                                       child: Center(
-                                        child: Text(text, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w200), textAlign: TextAlign.center,)
+                                        child: Text('get_started_text'.tr(), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w200), textAlign: TextAlign.center,)
                                       ),
                                     ),
                                     Container(
                                       width: 500.0,
                                       child: RoundedButton(
                                         icon: Icons.play_arrow_outlined,
-                                        title: 'Get started',
+                                        title: 'get_started'.tr(),
                                         onPressed: () {
                                           Navigator.pop(context);
                                           Navigator.pushNamed(context, '/routes_holder');

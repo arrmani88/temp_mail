@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:mail/constants/constants.dart';
+import 'package:mail/data/sample_mails.dart';
 import 'package:mail/widgets/common_widgets.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 class ReadMessageRoute extends StatelessWidget {
   const ReadMessageRoute({Key? key}) : super(key: key);
-  final String _txt = 'Hello nkiaygaboyka@mail.com,\n\nFollow this link to verify your email address.\n\nhttps://winning-article-v2.firebaseapp.com/__/auth/action?mode=verifyEmail&oobCode=FpVDozhnYNobeV1U7l7LRGOVpCHhNR5sFRLQ1 ';
 
   @override
   Widget build(BuildContext context) {
+    final Mail mail = ModalRoute.of(context)?.settings.arguments as Mail? ?? kSampleMails.first;
+    const headerStyle = TextStyle(fontWeight: FontWeight.w400, fontSize: 13.0);
+
     return Scaffold(
       body: Stack(
         children: [
@@ -20,8 +23,6 @@ class ReadMessageRoute extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // IconButton(onPressed: () {}, icon: Image.asset('assets/icons/usa_icon.png'), iconSize: 45.0, padding: const EdgeInsets.all(0.0),),
-                    // const SizedBox(height: 8.0),
                     SmallButton(onPressed: () {
                       Navigator.pop(context);
                     }, title: 'back'.tr(), icon: Icons.arrow_left_rounded),
@@ -38,30 +39,36 @@ class ReadMessageRoute extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          const Text('Verify your email for winning Article V2', style: TextStyle(fontWeight: FontWeight.w600)),
+                          Text(mail.subject, textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w600)),
                           const Padding(child: Divider(color: Colors.grey), padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 10.0)),
-                          Column(
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Row(
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(30.0),
+                                child: Image.asset('assets/images/blank_profile_picture.jpeg', height: 50.0, width: 50.0,),
+                              ),
+                              const SizedBox(width: 15.0),
+                              Expanded(child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  ClipRRect(
-                                    borderRadius: BorderRadius.circular(30.0),
-                                    child: Image.asset('assets/images/blank_profile_picture.jpeg', height: 50.0, width: 50.0,),
-                                  ),
-                                  const SizedBox(width: 15.0),
-                                  Expanded(child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text('from'.tr() + '<noreply@winning-article-v2.firebaseapp.com>', style: TextStyle(fontWeight: FontWeight.w400)),
-                                      Text('date'.tr() + '22-11-2021 23:59:22', style: TextStyle(fontWeight: FontWeight.w400)),
-                                    ],
-                                  )),
+                                  Text('from'.tr() + mail.senderName, style: headerStyle.copyWith(fontWeight: FontWeight.w600)),
+                                  Text(mail.senderAddress, style: headerStyle.copyWith(color: Colors.grey)),
+                                  const SizedBox(height: 4.0),
+                                  Text('to'.tr() + kSampleAddress, style: headerStyle),
+                                  Text('date'.tr() + formatDateTime(mail.receivedAt), style: headerStyle),
                                 ],
-                              ),
-                              const Padding(child: Divider(color: Colors.grey), padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 10.0)),
-                              Text(_txt ,style: const TextStyle(color: Color(0xff585D6A))),
+                              )),
                             ],
+                          ),
+                          const Padding(child: Divider(color: Colors.grey), padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 10.0)),
+                          Expanded(
+                            child: SingleChildScrollView(
+                              child: SizedBox(
+                                width: double.infinity,
+                                child: SelectableText(mail.body, style: const TextStyle(color: Color(0xff585D6A))),
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -76,4 +83,3 @@ class ReadMessageRoute extends StatelessWidget {
     );
   }
 }
-

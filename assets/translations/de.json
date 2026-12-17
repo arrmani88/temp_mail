@@ -1,5 +1,5 @@
 {
-  "your_email_address": "Ihre Email Adresse",
+  "your_email_address": "Ihre E-Mail-Adresse",
   "copy": "Kopieren",
   "change": "Ändern",
   "home": "Startseite",
@@ -7,11 +7,15 @@
   "confirm": "Bestätigen",
   "refresh": "Aktualisieren",
   "menu": "Menü",
-  "privacy_policy": "Datenschutzrichtlinie",
+  "privacy_policy": "Datenschutzerklärung",
   "feedback": "Feedback",
-  "share_this_app": "Diese app teilen",
+  "share_this_app": "App teilen",
   "about_us": "Über uns",
-  "from": "von: ",
-  "date": "datum: ",
-  "back": "Zurück"
+  "from": "Von: ",
+  "to": "An: ",
+  "date": "Datum: ",
+  "back": "Zurück",
+  "get_started": "Los geht's",
+  "get_started_title": "Ihr Postfach, ganz ohne Spam",
+  "get_started_text": "Erhalten Sie mit einem Tipp eine kostenlose, temporäre E-Mail-Adresse. Nutzen Sie sie für Anmeldungen, Kontobestätigungen oder Downloads und halten Sie Ihre echte Adresse privat."
 }

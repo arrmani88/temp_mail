@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mail/constants/constants.dart';
+import 'package:mail/data/sample_mails.dart';
 import 'package:mail/widgets/common_widgets.dart';
 import 'package:mail/widgets/languages_widget.dart';
 import 'package:mail/globals/globals.dart';
@@ -57,13 +58,7 @@ class _InboxRouteState extends State<InboxRoute> {
                           ],
                         ),
                       ),
-                      // SizedBox(height: 5.0),
-                      const MailWidget(),
-                      const MailWidget(),
-                      const MailWidget(),
-                      const MailWidget(),
-                      const MailWidget(),
-                      const MailWidget(),
+                      ...kSampleMails.map((mail) => MailWidget(mail: mail)),
                       const SizedBox(height: 5.0)
                     ],
                   ),
@@ -79,8 +74,8 @@ class _InboxRouteState extends State<InboxRoute> {
 }
 
 class MailWidget extends StatelessWidget {
-  const MailWidget({Key? key}) : super(key: key);
-  final String longText = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.';
+  const MailWidget({Key? key, required this.mail}) : super(key: key);
+  final Mail mail;
 
   @override
   Widget build(BuildContext context) {
@@ -88,7 +83,7 @@ class MailWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 15),
       child: InkWell(
         onTap: () {
-          Navigator.pushNamed(context, '/read_message_route');
+          Navigator.pushNamed(context, '/read_message_route', arguments: mail);
         },
         child: Container(
           padding: const EdgeInsets.all(20.0),
@@ -102,7 +97,7 @@ class MailWidget extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // green point
+              // green point (unread messages only)
               Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 mainAxisSize: MainAxisSize.max,
@@ -110,7 +105,10 @@ class MailWidget extends StatelessWidget {
                   Container(
                     height: 12.0,
                     width: 12.0,
-                    decoration: BoxDecoration(color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(50.0)),
+                    decoration: BoxDecoration(
+                      color: mail.isUnread ? Theme.of(context).primaryColor : Colors.transparent,
+                      borderRadius: BorderRadius.circular(50.0),
+                    ),
                   ),
                 ],
               ),
@@ -118,21 +116,37 @@ class MailWidget extends StatelessWidget {
               // content
               Expanded(
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // title + time
+                    // sender + time
                     Row(
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Google account verification', style: TextStyle(fontWeight: FontWeight.w600, height: 1),),
-                        Text('13:37', style: TextStyle(color: Colors.grey.withOpacity(0.7), fontWeight: FontWeight.w600, height: 1),)
+                        Expanded(child: Text(
+                          mail.senderName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontWeight: mail.isUnread ? FontWeight.w600 : FontWeight.w500, height: 1),
+                        )),
+                        const SizedBox(width: 10.0),
+                        Text(formatTime(mail.receivedAt), style: TextStyle(color: Colors.grey.withOpacity(0.7), fontWeight: FontWeight.w600, height: 1),)
                       ],
                     ),
-                    const SizedBox(height: 10.0),
+                    const SizedBox(height: 8.0),
+                    // subject
                     Text(
-                      longText,
-                      maxLines: 5,
-                      overflow: TextOverflow.fade,
+                      mail.subject,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 13.0, fontWeight: FontWeight.w500),
+                    ),
+                    const SizedBox(height: 4.0),
+                    // preview
+                    Text(
+                      mail.preview,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontSize: 12.0, fontWeight: FontWeight.w300),
                     )
                   ],

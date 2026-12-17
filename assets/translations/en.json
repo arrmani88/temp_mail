@@ -11,7 +11,11 @@
   "feedback": "Feedback",
   "share_this_app": "Share this app",
   "about_us": "About us",
-  "from": "from: ",
-  "date": "date: ",
-  "back": "Back"
+  "from": "From: ",
+  "to": "To: ",
+  "date": "Date: ",
+  "back": "Back",
+  "get_started": "Get started",
+  "get_started_title": "Your inbox, without the spam",
+  "get_started_text": "Get a free, disposable email address in one tap. Use it to sign up, verify accounts or download files, and keep your real inbox private."
 }

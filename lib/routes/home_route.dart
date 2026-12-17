@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mail/constants/constants.dart';
+import 'package:mail/data/sample_mails.dart';
 import 'package:mail/widgets/common_widgets.dart';
 import 'package:mail/widgets/languages_widget.dart';
 import 'package:mail/globals/globals.dart';
@@ -68,7 +69,7 @@ class _HomeRouteState extends State<HomeRoute> {
                                     ),
                                     const Padding(
                                       padding: EdgeInsets.only(bottom: 10.0),
-                                      child: Text('nkiaygaboyka@mail.com'),
+                                      child: Text(kSampleAddress),
                                     )
                                   ],
                                 ),
